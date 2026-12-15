@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>soso</title>
- <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -290,6 +290,63 @@
   .link-row, .social-btn { transition: none; }
 }
  .username { font-family: 'Space Grotesk', sans-serif; }
+ /* ===== Royal name & date ===== */
+.username {
+  gap: 10px;
+  margin-bottom: 6px;
+  text-shadow: none;
+}
+
+.name-text {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 30px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1;
+  background: linear-gradient(110deg, #b8862b 20%, #fff3b0 40%, #f5c84c 50%, #fff3b0 60%, #b8862b 80%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 10px rgba(245, 200, 76, 0.4));
+  animation: shimmer 4s linear infinite;
+}
+
+.crown-badge {
+  width: 30px; height: 30px;
+  background: radial-gradient(circle at 30% 30%, #2a2312, #0e0c08);
+  border: 1px solid rgba(245, 200, 76, 0.7);
+  box-shadow: 0 0 14px rgba(245, 200, 76, 0.4), inset 0 0 8px rgba(245, 200, 76, 0.15);
+}
+.crown-badge svg { fill: #f5c84c; width: 16px; height: 16px; }
+
+.joined {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 233, 170, 0.75);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.joined::before {
+  content: '';
+  width: 28px; height: 1px;
+  background: linear-gradient(90deg, transparent, #f5c84c);
+}
+.joined::after {
+  content: '✦';
+  color: #f5c84c;
+  font-size: 9px;
+}
+
+@keyframes shimmer { to { background-position: -200% center; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .name-text { animation: none; }
+}
 </style>
 </head>
 <body>
@@ -310,17 +367,17 @@
   </div>
 
   <!-- Header -->
-  <div class="header">
-    <div class="username">
-     <span class="star-badge" style="font-size:14px;background:#1a1a1a;width:26px;height:26px;">
-  <svg viewBox="0 0 24 24" width="17" height="17" fill="white">
-    <path d="M3 18h18v2H3v-2zm1.5-3L2 5l5 4 5-6 5 6 5-4-2.5 10H4.5zM6 17h12v-1.5H6V17z"/>
-  </svg>
-</span>
-      soso
-    </div>
-    <div class="joined">joined 2001/11/10</div>
+ <div class="header">
+  <div class="username">
+    <span class="star-badge crown-badge">
+      <svg viewBox="0 0 24 24" width="17" height="17">
+        <path d="M3 18h18v2H3v-2zm1.5-3L2 5l5 4 5-6 5 6 5-4-2.5 10H4.5zM6 17h12v-1.5H6V17z"/>
+      </svg>
+    </span>
+    <span class="name-text">soso</span>
   </div>
+  <div class="joined">Joined 2001 · 11 · 10</div>
+</div>
 
   <!-- Links -->
   <div class="links">
